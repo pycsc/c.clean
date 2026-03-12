@@ -6,15 +6,15 @@
 /*    By: lucas <lucas@tsiaraso.com>                   +########+             */
 /*                                                         +###+              */
 /*    Created: 2026/03/12 12:36:48 by lucas                  ##+              */
-/*    Updated: 2026/03/12 12:36:48 by lucas                  #+               */
+/*    Updated: 2026/03/12 13:08:14 by lucas                  #+               */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <string.h>
 #include "memory_repo.h"
 
-Todo *repo_update(TodoRepository *r, int id,
-                  const char *title, int done) {
+static Todo *repo_update(TodoRepository *r, int id,
+                         const char *title, int done) {
     MemoryRepo *mr = (MemoryRepo *)r;
     for (int i = 0; i < mr->count; i++) {
         if (mr->items[i].id == id) {
@@ -27,7 +27,7 @@ Todo *repo_update(TodoRepository *r, int id,
     return NULL;
 }
 
-int repo_delete(TodoRepository *r, int id) {
+static int repo_delete(TodoRepository *r, int id) {
     MemoryRepo *mr = (MemoryRepo *)r;
     for (int i = 0; i < mr->count; i++) {
         if (mr->items[i].id == id) {
