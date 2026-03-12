@@ -1,25 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                           +#               */
-/*    user_repository.h                                     +##               */
+/*    todo_usecase_write.c                                  +##               */
 /*                                                        +###+               */
 /*    By: lucas <lucas@tsiaraso.com>                   +########+             */
 /*                                                         +###+              */
-/*    Created: 2025/03/08 00:31:59 by lucas                  ##+              */
-/*    Updated: 2025/03/08 00:31:59 by lucas                  #+               */
+/*    Created: 2026/03/12 12:36:48 by lucas                  ##+              */
+/*    Updated: 2026/03/12 12:36:48 by lucas                  #+               */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef USER_REPOSITORY_H
-#define USER_REPOSITORY_H
+#include "todo_usecase.h"
 
-#include "../entities/user.h"
+Todo *uc_update(TodoUseCase *uc, int id,
+                const char *title, int done) {
+    return uc->repo->update(uc->repo, id, title, done);
+}
 
-typedef struct UserRepository
-{
-    void (*add_user)(struct UserRepository *, User *);
-    User *(*get_user)(struct UserRepository *, int);
-    void (*list_users)(struct UserRepository *);
-} UserRepository;
-
-#endif
+int uc_delete(TodoUseCase *uc, int id) {
+    return uc->repo->delete(uc->repo, id);
+}

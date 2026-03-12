@@ -1,22 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                           +#               */
-/*    user.h                                                +##               */
+/*    todo.h                                                +##               */
 /*                                                        +###+               */
 /*    By: lucas <lucas@tsiaraso.com>                   +########+             */
 /*                                                         +###+              */
-/*    Created: 2025/03/08 00:31:59 by lucas                  ##+              */
-/*    Updated: 2025/03/08 00:31:59 by lucas                  #+               */
+/*    Created: 2026/03/12 12:36:48 by lucas                  ##+              */
+/*    Updated: 2026/03/12 12:36:48 by lucas                  #+               */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef USER_H
-#define USER_H
+#ifndef TODO_H
+#define TODO_H
 
-typedef struct
-{
-    int id;
-    char name[50];
-} User;
+#define MAX_TODOS 128
+#define TITLE_LEN 256
+#define DATE_LEN  32
+
+typedef struct {
+    int  id;
+    char title[TITLE_LEN];
+    int  completed;
+    char created_at[DATE_LEN];
+} Todo;
 
 #endif

@@ -1,27 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                           +#               */
-/*    in_memory_user_repository.h                           +##               */
+/*    todo_usecase.c                                        +##               */
 /*                                                        +###+               */
 /*    By: lucas <lucas@tsiaraso.com>                   +########+             */
 /*                                                         +###+              */
-/*    Created: 2025/03/08 00:31:59 by lucas                  ##+              */
-/*    Updated: 2025/03/08 00:31:59 by lucas                  #+               */
+/*    Created: 2026/03/12 12:36:48 by lucas                  ##+              */
+/*    Updated: 2026/03/12 12:36:48 by lucas                  #+               */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef IN_MEMORY_USER_REPOSITORY_H
-#define IN_MEMORY_USER_REPOSITORY_H
+#include "todo_usecase.h"
 
-#include "../interfaces/user_repository.h"
+void uc_init(TodoUseCase *uc, TodoRepository *repo) {
+    uc->repo = repo;
+}
 
-typedef struct
-{
-    UserRepository base;
-    User users[10];
-    int count;
-} InMemoryUserRepository;
+Todo *uc_get_all(TodoUseCase *uc, int *count) {
+    return uc->repo->get_all(uc->repo, count);
+}
 
-void in_memory_user_repository_init(InMemoryUserRepository *repository);
+Todo *uc_get_by_id(TodoUseCase *uc, int id) {
+    return uc->repo->get_by_id(uc->repo, id);
+}
 
-#endif
+Todo *uc_create(TodoUseCase *uc, const char *title) {
+    return uc->repo->save(uc->repo, title);
+}
